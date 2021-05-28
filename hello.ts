@@ -1,9 +1,11 @@
-import {consts} from './consts';
+import {spawn} from 'child_process';
 
-function helloᛯ(name: string) {
-  console.log(`Hello, ${name}!`)
-}
+const subprocess = spawn('ffmpeg', ['-i', ':99.0', '-video_size', '1024x768', '-framerate', '60', '-f', 'x11grab', '-t', '3s', 'output.mp4']);
 
-helloᛯ('javascript');
+subprocess.stderr.on('data', (error) => {
+  console.log('Error:', error.toString())
+})
 
-console.log(consts.K)
+subprocess.stdout.on('data', (data) => {
+  console.log(`Received chunk ${data}`);
+});
